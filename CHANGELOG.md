@@ -5,6 +5,23 @@ All notable changes to the WHMCS MCP Server project will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.1] - 2026-11-23
+
+### Fixed
+
+- **`get_health_status` on WHMCS 9.1.** `GetHealthStatus` still accepts the call, then answers with a relative redirect to `login.php`. Clients that follow it get the storefront 404. System health checks moved to `GetSystemHealth` (cron, database, PHP, permissions). The tool calls that action, and falls back to `GetHealthStatus` only when the release does not have `GetSystemHealth`. Grant `GetSystemHealth` on the API role. `fetchStatus` is sent only on that fallback.
+
+### Upgrade
+
+Pull the new image and recreate the container:
+
+```
+docker pull daddariotech/whmcs-mcp:2.6.1
+docker compose up -d
+```
+
+`latest` tracks this release.
+
 ## [2.6.0] - 2026-11-19
 
 ### Added

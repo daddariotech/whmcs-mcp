@@ -24,7 +24,7 @@ In WHMCS Admin: **Setup → Staff Management → API Roles → Add Role**
 Choose a permission preset based on how much you trust the AI:
 
 **Minimum permissions (read-only — AI can look but not touch):**
-`GetClients` `GetClientsDetails` `GetClientsProducts` `GetClientsDomains` `GetClientsAddons` `GetClientGroups` `GetContacts` `GetEmails` `GetInvoice` `GetInvoices` `GetOrders` `GetOrderStatuses` `GetProducts` `GetTicket` `GetTickets` `GetSupportDepartments` `GetQuotes` `GetCredits` `GetTransactions` `GetStats` `GetActivityLog` `GetCancelledPackages` `GetEmailTemplates` `GetCurrencies` `GetPaymentMethods` `GetHealthStatus` `GetProductGroups` `GetRegistrars` `GetServers` `GetAffiliates` `GetAnnouncements` `GetSupportStatuses` `GetTicketCounts` `GetTicketPredefinedCats` `GetAdminUsers` `GetToDoItems` `GetToDoItemStatuses` `GetStaffOnline` `DomainWhois` `DomainGetNameservers` `DomainGetLockingStatus` `GetTLDPricing` `GetPromotions` `GetProjects` `GetProject`
+`GetClients` `GetClientsDetails` `GetClientsProducts` `GetClientsDomains` `GetClientsAddons` `GetClientGroups` `GetContacts` `GetEmails` `GetInvoice` `GetInvoices` `GetOrders` `GetOrderStatuses` `GetProducts` `GetTicket` `GetTickets` `GetSupportDepartments` `GetQuotes` `GetCredits` `GetTransactions` `GetStats` `GetActivityLog` `GetCancelledPackages` `GetEmailTemplates` `GetCurrencies` `GetPaymentMethods` `GetHealthStatus` `GetSystemHealth` `GetProductGroups` `GetRegistrars` `GetServers` `GetAffiliates` `GetAnnouncements` `GetSupportStatuses` `GetTicketCounts` `GetTicketPredefinedCats` `GetAdminUsers` `GetToDoItems` `GetToDoItemStatuses` `GetStaffOnline` `DomainWhois` `DomainGetNameservers` `DomainGetLockingStatus` `GetTLDPricing` `GetPromotions` `GetProjects` `GetProject`
 
 **Maximum permissions (full access — AI can take any action):**
 Everything above, plus:
@@ -41,6 +41,8 @@ Everything above, plus:
 > permission is missing from your role. Upgrading from 2.3.1 or earlier? See the
 > [2.3.2 changelog entry](CHANGELOG.md) — you need to re-grant these three under their correct
 > names.
+
+> **System health on WHMCS 9.1:** `get_health_status` calls `GetSystemHealth`. The old `GetHealthStatus` action still accepts the call, then redirects to `login.php`, which shows up as HTTP 404. Grant `GetSystemHealth`. Releases that do not have that action fall back to `GetHealthStatus`.
 
 > **Tip:** Start with minimum permissions and add write permissions only as needed. This limits blast radius if an AI client goes rogue or gets a bad prompt.
 
@@ -190,7 +192,7 @@ Resources are read-only data endpoints that AI clients can subscribe to via `whm
 | URI | Description |
 |---|---|
 | `whmcs://stats` | Live system statistics (revenue, client counts, invoice totals) |
-| `whmcs://health` | Server health status |
+| `whmcs://health` | System health (cron, database, PHP, permissions) |
 | `whmcs://system/info` | WHMCS installation details (version, PHP, database) |
 | `whmcs://products` | Full product and service catalog |
 | `whmcs://product-groups` | Product groups with product counts |
