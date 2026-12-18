@@ -5,6 +5,12 @@ All notable changes to the WHMCS MCP Server project will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- **Pushgateway: no built-in credential.** The default Basic Auth credential that was still used as a fallback when `PUSHGATEWAY_USER` and `PUSHGATEWAY_PASSWORD` were unset is gone. With neither set, pushes carry no `Authorization` header. The hosted Pushgateway stopped accepting that credential in April 2026, so installs relying on it were not reporting anyway.
+
 ## [2.6.1] - 2026-11-23
 
 ### Fixed
