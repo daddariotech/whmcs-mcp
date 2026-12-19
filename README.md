@@ -34,6 +34,8 @@ Everything above, plus:
 
 > **Clients online (optional):** `get_clients_online` needs one extra file on the WHMCS install, because WHMCS has no stock API action for it. See [Clients online](#clients-online-get_clients_online) below.
 
+> **Cancelling invoices (optional):** `cancel_invoice` needs one extra file too, because WHMCS 9 has no stock API action that creates the credit note a cancellation requires. See [Cancelling invoices](#cancelling-invoices-cancel_invoice) below.
+
 > **Domain write permissions:** `register_domain`, `transfer_domain`, and `renew_domain` require
 > `DomainRegister`, `DomainTransfer`, and `DomainRenew` respectively. Note the `Domain` prefix
 > comes first — `RegisterDomain` / `TransferDomain` / `RenewDomain` are not valid WHMCS permission
@@ -100,12 +102,12 @@ No license? A **14-day free trial** starts automatically on first run.
 
 ## What You Can Do
 
-### 103 WHMCS Tools
+### 104 WHMCS Tools
 
 | Category | Tools |
 |---|---|
 | **Clients** | `get_client` `list_clients` `add_client` `update_client` `get_client_details` `get_client_groups` `get_client_emails` `get_client_domains` `get_client_addons` `add_client_note` `get_clients_online` |
-| **Invoices** | `get_invoice` `list_invoices` `create_invoice` `add_invoice_payment` `get_overdue_invoices` `get_transactions` `update_invoice` |
+| **Invoices** | `get_invoice` `list_invoices` `create_invoice` `add_invoice_payment` `get_overdue_invoices` `get_transactions` `update_invoice` `cancel_invoice` |
 | **Orders** | `add_order` `get_orders` `accept_order` `cancel_order` `get_order_statuses` `fraud_order` `pending_order` |
 | **Services** | `list_services` `update_service` `upgrade_product` `module_create` `module_suspend` `module_unsuspend` `module_terminate` `get_cancelled_packages` `add_cancel_request` |
 | **Tickets** | `get_ticket` `list_tickets` `open_ticket` `add_ticket_reply` `update_ticket` `get_support_departments` `add_ticket_note` `get_support_statuses` `get_ticket_counts` `get_ticket_predefined_categories` |
@@ -166,6 +168,18 @@ WHMCS has `GetStaffOnline` but no equivalent for clients, so this tool calls a s
    Saving that role again in the role editor may drop the custom permission. Re-run the statement if it does.
 
 Until both steps are done the tool returns an error that explains them. WHMCS reports a missing file and a missing permission with the same message, `Invalid API Action: "getclientsonline" is not a valid API action`, so check both. Every other tool works without this file.
+
+### Cancelling invoices (`cancel_invoice`)
+
+On WHMCS 9, `UpdateInvoice` with `status=Cancelled` fails with "Cannot change invoice status to Cancelled without appropriate billing records. A billing adjustment set is required". The admin **Mark Cancelled** button works because it creates that billing adjustment (a credit note for the balance) first. `cancel_invoice` calls the same WHMCS method through a small custom API action, so the result matches cancelling in the admin area. `update_invoice` now refuses `status=Cancelled` and points here.
+
+- Pass `invoiceId` or `invoiceNumber` (the number clients see). `dryRun=true` shows what would happen without changing anything.
+- Only Unpaid or Collections invoices with no payments recorded are cancelled. Paid or partly paid invoices need a refund in the admin area, and drafts can be deleted there.
+- Everything runs in one database transaction: if WHMCS does not end up with the invoice Cancelled, nothing is saved.
+- An optional `note` is appended to the invoice's admin notes.
+
+1. Copy [`whmcs/includes/api/cancelinvoice.php`](whmcs/includes/api/cancelinvoice.php) to `<whmcs-root>/includes/api/cancelinvoice.php`.
+2. Grant `CancelInvoice` to the API role the MCP server uses, the same way as `GetClientsOnline` above (`JSON_SET(permissions, '$.cancelinvoice', 1)`).
 
 ### Cancellation requests (`add_cancel_request`)
 

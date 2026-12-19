@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`cancel_invoice`.** Cancels an unpaid invoice the WHMCS 9 way, creating the billing adjustment (credit note) WHMCS requires, through the new optional custom API action `whmcs/includes/api/cancelinvoice.php`. Supports `invoiceNumber`, `dryRun` and a `note`. Refuses paid or partly paid invoices.
+- **`get_invoice` by invoice number.** Pass `invoiceNumber` (the number clients see) instead of the internal id.
+
+### Fixed
+
+- **`add_invoice_payment` duplicates and timeouts.** With a `transId`, the invoice's transactions are checked first and the same payment is not added twice. The call now gets 90 seconds, and a timeout says the payment may already be recorded (and confirms it when the `transId` shows up) instead of looking like a failure.
+- **`get_overdue_invoices` counts.** `totalresults` and `numreturned` now count overdue invoices only (they counted every Unpaid one), every Unpaid page is read before filtering, and results are sorted by due date. `unpaidtotal` keeps the old number.
+- **`update_invoice` with `status=Cancelled`** now explains the WHMCS 9 rule and points to `cancel_invoice` instead of passing on the raw WHMCS error.
+- **Permission errors name the fix.** When the WHMCS API role does not allow an action, the error now names the exact permission to grant and where, instead of only WHMCS's "Invalid Permissions".
+- **Stale MCP sessions.** Requests with an unknown session id (for example after a restart) now get HTTP 404 as the MCP spec requires, so clients start a new session on their own instead of failing with HTTP 400 until restarted.
+
 ### Security
 
 - **Pushgateway: no built-in credential.** The default Basic Auth credential that was still used as a fallback when `PUSHGATEWAY_USER` and `PUSHGATEWAY_PASSWORD` were unset is gone. With neither set, pushes carry no `Authorization` header. The hosted Pushgateway stopped accepting that credential in April 2026, so installs relying on it were not reporting anyway.
