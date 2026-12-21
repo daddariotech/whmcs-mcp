@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`update_client_domain`.** Updates a client domain record through `UpdateClientDomain`: recurring amount, first payment, next due date, expiry date, registrar, notes, status, and related billing fields. Accepts `domainid` or `domain`, and `dryRun`. Does not contact the registrar. Grant `UpdateClientDomain` on the API role.
+- **`update_tld_pricing`.** Creates or updates a TLD and its catalog pricing through `CreateOrUpdateTLD`. Pass `register` / `renew` / `transfer` as year-to-price maps and `currency_code` for the supplied prices. WHMCS converts that currency into every active currency. Supports `dryRun`. Grant `CreateOrUpdateTLD` on the API role.
 - **`cancel_invoice`.** Cancels an unpaid invoice the WHMCS 9 way, creating the billing adjustment (credit note) WHMCS requires, through the new optional custom API action `whmcs/includes/api/cancelinvoice.php`. Supports `invoiceNumber`, `dryRun` and a `note`. Refuses paid or partly paid invoices.
 - **`get_invoice` by invoice number.** Pass `invoiceNumber` (the number clients see) instead of the internal id.
 

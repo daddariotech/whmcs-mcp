@@ -28,7 +28,7 @@ Choose a permission preset based on how much you trust the AI:
 
 **Maximum permissions (full access — AI can take any action):**
 Everything above, plus:
-`AddClient` `UpdateClient` `AddClientNote` `AddContact` `UpdateContact` `CreateInvoice` `AddInvoicePayment` `AddOrder` `AcceptOrder` `CancelOrder` `OpenTicket` `AddTicketReply` `UpdateTicket` `CreateQuote` `UpdateQuote` `SendQuote` `AcceptQuote` `DeleteQuote` `AddCredit` `ApplyCredit` `AddBillableItem` `SendEmail` `UpdateClientProduct` `ModuleSuspend` `ModuleUnsuspend` `ModuleTerminate` `ModuleCreate` `UpgradeProduct` `DomainRegister` `DomainTransfer` `DomainRenew` `DomainUpdateNameservers` `DomainUpdateLockingStatus` `DomainToggleIdProtect` `FraudOrder` `PendingOrder` `UpdateInvoice` `ModuleChangePw` `LogActivity` `AddTicketNote` `AffiliateActivate` `CreateProject` `UpdateProject` `AddProjectTask` `UpdateProjectTask` `DeleteProjectTask` `AddProjectMessage` `StartTaskTimer` `EndTaskTimer`
+`AddClient` `UpdateClient` `AddClientNote` `AddContact` `UpdateContact` `CreateInvoice` `AddInvoicePayment` `AddOrder` `AcceptOrder` `CancelOrder` `OpenTicket` `AddTicketReply` `UpdateTicket` `CreateQuote` `UpdateQuote` `SendQuote` `AcceptQuote` `DeleteQuote` `AddCredit` `ApplyCredit` `AddBillableItem` `SendEmail` `UpdateClientProduct` `ModuleSuspend` `ModuleUnsuspend` `ModuleTerminate` `ModuleCreate` `UpgradeProduct` `DomainRegister` `DomainTransfer` `DomainRenew` `DomainUpdateNameservers` `DomainUpdateLockingStatus` `DomainToggleIdProtect` `UpdateClientDomain` `CreateOrUpdateTLD` `FraudOrder` `PendingOrder` `UpdateInvoice` `ModuleChangePw` `LogActivity` `AddTicketNote` `AffiliateActivate` `CreateProject` `UpdateProject` `AddProjectTask` `UpdateProjectTask` `DeleteProjectTask` `AddProjectMessage` `StartTaskTimer` `EndTaskTimer`
 
 > **Project Management tools:** `list_projects` through `end_task_timer` additionally require the WHMCS **Project Management addon** to be active (Setup → Addon Modules), regardless of API role permissions.
 
@@ -43,6 +43,10 @@ Everything above, plus:
 > permission is missing from your role. Upgrading from 2.3.1 or earlier? See the
 > [2.3.2 changelog entry](CHANGELOG.md) — you need to re-grant these three under their correct
 > names.
+>
+> **Domain billing and TLD catalog writes:** `update_client_domain` requires `UpdateClientDomain`.
+> `update_tld_pricing` requires `CreateOrUpdateTLD`. `update_domain_donotrenew` also uses
+> `UpdateClientDomain`.
 
 > **System health on WHMCS 9.1:** `get_health_status` calls `GetSystemHealth`. The old `GetHealthStatus` action still accepts the call, then redirects to `login.php`, which shows up as HTTP 404. Grant `GetSystemHealth`. Releases that do not have that action fall back to `GetHealthStatus`.
 
@@ -102,7 +106,7 @@ No license? A **14-day free trial** starts automatically on first run.
 
 ## What You Can Do
 
-### 104 WHMCS Tools
+### 106 WHMCS Tools
 
 | Category | Tools |
 |---|---|
@@ -117,7 +121,7 @@ No license? A **14-day free trial** starts automatically on first run.
 | **Billing** | `add_billable_item` `get_payment_methods` `get_currencies` |
 | **Email** | `send_email` `get_email_templates` |
 | **Products** | `get_products` `get_product_groups` `create_product` |
-| **Domains** | `register_domain` `transfer_domain` `renew_domain` `get_domain_whois` `get_domain_nameservers` `update_domain_nameservers` `get_domain_lock_status` `update_domain_lock_status` `update_domain_donotrenew` `get_tld_pricing` |
+| **Domains** | `register_domain` `transfer_domain` `renew_domain` `get_domain_whois` `get_domain_nameservers` `update_domain_nameservers` `get_domain_lock_status` `update_domain_lock_status` `update_domain_donotrenew` `update_client_domain` `get_tld_pricing` `update_tld_pricing` |
 | **Admin** | `get_admin_users` `get_staff_online` `get_whmcs_details` `log_activity` `get_activity_log` |
 | **Affiliates** | `get_affiliates` `activate_affiliate` |
 | **Promotions** | `get_promotions` |
